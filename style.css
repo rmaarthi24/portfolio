@@ -1,0 +1,905 @@
+/* ==========================================
+   GOOGLE FONT
+========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#F5F7FB;
+    color:#1F2937;
+    overflow:hidden;
+}
+
+/* ==========================================
+   PARTICLE CANVAS
+========================================== */
+
+#network{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:270px;
+    height:100vh;
+    background:#ffffff;
+    border-right:1px solid #dbeafe;
+    box-shadow:0 5px 25px rgba(0,0,0,.08);
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.logo h2{
+    font-size:30px;
+    color:#2563EB;
+    font-weight:700;
+}
+
+.logo p{
+    color:#64748B;
+    margin-top:8px;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.sidebar nav a{
+    text-decoration:none;
+    color:#334155;
+    padding:14px 18px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.sidebar nav a:hover{
+    background:#2563EB;
+    color:#fff;
+    transform:translateX(8px);
+}
+
+.active-link{
+    background:#2563EB;
+    color:#fff !important;
+}
+
+/* ==========================================
+   RESUME BUTTON
+========================================== */
+
+.resume-btn{
+    margin-top:auto;
+    background:#2563EB;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    padding:15px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.resume-btn:hover{
+    background:#1D4ED8;
+    transform:translateY(-3px);
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main{
+    margin-left:270px;
+    height:100vh;
+    overflow-y:auto;
+    padding:50px;
+}
+
+.main::-webkit-scrollbar{
+    width:8px;
+}
+
+.main::-webkit-scrollbar-thumb{
+    background:#2563EB;
+    border-radius:20px;
+}
+
+.main::-webkit-scrollbar-track{
+    background:#E2E8F0;
+}
+
+/* ==========================================
+   SECTIONS
+========================================== */
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+    animation:fade .7s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-height:85vh;
+    gap:60px;
+}
+
+.hero-left{
+    flex:1;
+}
+
+.hero-right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.hero h1{
+    font-size:64px;
+    color:#2563EB;
+    font-weight:700;
+}
+
+.hero h2{
+    margin-top:10px;
+    font-size:28px;
+    color:#475569;
+}
+
+.hero p{
+    margin-top:25px;
+    line-height:1.9;
+    color:#64748B;
+    font-size:17px;
+}
+
+/* ==========================================
+   PROFILE IMAGE
+========================================== */
+
+.profile{
+    width:310px;
+    height:310px;
+    object-fit:cover;
+    border-radius:50%;
+    border:6px solid #2563EB;
+    box-shadow:0 15px 40px rgba(37,99,235,.30);
+    transition:.4s;
+}
+
+.profile:hover{
+    transform:scale(1.05);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.hero-buttons{
+    margin-top:30px;
+    display:flex;
+    gap:18px;
+}
+
+.btn{
+    background:#2563EB;
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#1D4ED8;
+    transform:translateY(-4px);
+}
+
+.btn-outline{
+    background:white;
+    color:#2563EB;
+    border:2px solid #2563EB;
+    padding:14px 28px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.btn-outline:hover{
+    background:#2563EB;
+    color:white;
+}
+/* ==========================================
+   SECTION TITLES
+========================================== */
+
+.section h1{
+    font-size:40px;
+    color:#2563EB;
+    margin-bottom:35px;
+    font-weight:700;
+}
+
+/* ==========================================
+   CARD GRID
+========================================== */
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+    margin-top:20px;
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card{
+    background:#FFFFFF;
+    border:1px solid #E2E8F0;
+    border-radius:18px;
+    padding:28px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.35s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 35px rgba(37,99,235,.15);
+    border-color:#2563EB;
+}
+
+.card h3{
+    color:#2563EB;
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#475569;
+    line-height:1.8;
+    font-size:15px;
+}
+
+.card ul{
+    margin-top:15px;
+    padding-left:20px;
+}
+
+.card ul li{
+    margin-bottom:10px;
+    color:#475569;
+    line-height:1.8;
+}
+
+/* ==========================================
+   ABOUT
+========================================== */
+
+#about .card{
+    min-height:220px;
+}
+
+/* ==========================================
+   EDUCATION
+========================================== */
+
+#education .card{
+    min-height:220px;
+}
+
+/* ==========================================
+   SKILLS
+========================================== */
+
+.skill-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:20px;
+}
+
+.skill-container span{
+    padding:10px 18px;
+    border-radius:25px;
+    background:#EFF6FF;
+    border:1px solid #BFDBFE;
+    color:#2563EB;
+    font-size:15px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.skill-container span:hover{
+    background:#2563EB;
+    color:white;
+    transform:scale(1.05);
+}
+
+/* ==========================================
+   PROJECTS
+========================================== */
+
+#projects .card{
+    min-height:650px;
+}
+
+.project-info{
+    margin-top:18px;
+}
+
+.project-info h4{
+    color:#2563EB;
+    margin-bottom:12px;
+}
+
+.project-info span{
+    display:inline-block;
+    padding:8px 15px;
+    margin:5px;
+    border-radius:25px;
+    background:#EFF6FF;
+    color:#2563EB;
+    border:1px solid #BFDBFE;
+    font-size:14px;
+    transition:.3s;
+}
+
+.project-info span:hover{
+    background:#2563EB;
+    color:white;
+}
+
+.project-features{
+    margin-top:20px;
+}
+
+.project-features h4{
+    color:#2563EB;
+    margin-bottom:10px;
+}
+
+.project-features ul{
+    padding-left:20px;
+}
+
+.project-features li{
+    color:#475569;
+    margin-bottom:10px;
+    line-height:1.8;
+}
+
+/* ==========================================
+   TECHNOLOGY TAGS
+========================================== */
+
+.tech-badge{
+    display:inline-block;
+    padding:8px 16px;
+    margin:5px;
+    background:#EFF6FF;
+    color:#2563EB;
+    border:1px solid #BFDBFE;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.tech-badge:hover{
+    background:#2563EB;
+    color:white;
+}
+
+/* ==========================================
+   GALLERY
+========================================== */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* ==========================================
+   PROFILE IMAGE EFFECT
+========================================== */
+
+.profile{
+    animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+/* ==========================================
+   CERTIFICATES SECTION
+========================================== */
+
+#certificates .card{
+    min-height:340px;
+}
+
+#certificates h3{
+    color:#2563EB;
+    margin-bottom:15px;
+}
+
+#certificates strong{
+    color:#2563EB;
+}
+
+#certificates ul{
+    margin-top:15px;
+    padding-left:20px;
+}
+
+#certificates li{
+    margin-bottom:10px;
+    color:#475569;
+    line-height:1.8;
+}
+
+/* ==========================================
+   ACHIEVEMENTS
+========================================== */
+
+#achievements .card{
+    min-height:220px;
+}
+
+#achievements h3{
+    color:#2563EB;
+    margin-bottom:15px;
+}
+
+#achievements p{
+    color:#475569;
+    line-height:1.8;
+}
+
+/* ==========================================
+   CONTACT SECTION
+========================================== */
+
+#contact .card{
+    max-width:900px;
+    margin:auto;
+}
+
+#contact h3{
+    color:#2563EB;
+    margin-bottom:15px;
+}
+
+#contact p{
+    color:#64748B;
+    margin-bottom:10px;
+}
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:18px;
+
+    border:1px solid #CBD5E1;
+
+    border-radius:10px;
+
+    background:#FFFFFF;
+
+    color:#1E293B;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#94A3B8;
+
+}
+
+input:focus,
+textarea:focus{
+
+    outline:none;
+
+    border-color:#2563EB;
+
+    box-shadow:0 0 12px rgba(37,99,235,.2);
+
+}
+
+textarea{
+
+    resize:none;
+
+}
+
+form .btn{
+
+    width:100%;
+
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer{
+
+    margin-top:50px;
+
+    padding:25px;
+
+    text-align:center;
+
+    color:#64748B;
+
+    border-top:1px solid #E2E8F0;
+
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F1F5F9;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563EB;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#1D4ED8;
+
+}
+
+/* ==========================================
+   TEXT SELECTION
+========================================== */
+
+::selection{
+
+    background:#2563EB;
+
+    color:white;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1100px){
+
+.hero{
+
+flex-direction:column-reverse;
+
+text-align:center;
+
+gap:40px;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+}
+
+.profile{
+
+width:260px;
+
+height:260px;
+
+}
+
+}
+
+@media(max-width:900px){
+
+.sidebar{
+
+position:relative;
+
+width:100%;
+
+height:auto;
+
+padding:20px;
+
+border-right:none;
+
+border-bottom:1px solid #E2E8F0;
+
+}
+
+.sidebar nav{
+
+flex-direction:row;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.main{
+
+margin-left:0;
+
+height:auto;
+
+padding:30px;
+
+}
+
+.hero h1{
+
+font-size:46px;
+
+}
+
+.hero h2{
+
+font-size:24px;
+
+}
+
+}
+
+@media(max-width:650px){
+
+.hero{
+
+gap:25px;
+
+}
+
+.hero h1{
+
+font-size:34px;
+
+}
+
+.hero h2{
+
+font-size:20px;
+
+}
+
+.profile{
+
+width:190px;
+
+height:190px;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+}
+
+.btn,
+.btn-outline{
+
+width:100%;
+
+}
+
+.card-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.skill-container{
+
+justify-content:center;
+
+}
+
+.sidebar nav{
+
+gap:8px;
+
+}
+
+.sidebar nav a{
+
+font-size:14px;
+
+padding:10px 14px;
+
+}
+
+.section h1{
+
+font-size:30px;
+
+}
+
+}
+
+/* ==========================================
+   SMOOTH TRANSITIONS
+========================================== */
+
+.card,
+.profile,
+.gallery img,
+.skill-container span,
+.project-info span,
+.btn,
+.btn-outline,
+.resume-btn{
+
+transition:all .35s ease;
+
+}
+
+/* ==========================================
+   IMAGE HOVER
+========================================== */
+
+.gallery img:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 15px 35px rgba(37,99,235,.25);
+
+}
+
+/* ==========================================
+   CARD HOVER
+========================================== */
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+/* ==========================================
+   BUTTON HOVER
+========================================== */
+
+.btn:hover,
+.resume-btn:hover{
+
+transform:translateY(-3px);
+
+}
+
+.btn-outline:hover{
+
+background:#2563EB;
+
+color:#FFFFFF;
+
+}
+
+/* ==========================================
+   END OF FILE
+========================================== */

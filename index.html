@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aarthi Raja | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Background Canvas -->
+
+    <canvas id="network"></canvas>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>Aarthi Raja</h2>
+
+            <p>Computer Science Engineering Student</p>
+
+        </div>
+
+        <nav>
+
+            <a href="#" class="active-link"
+               onclick="setActive(this,'home');return false;">
+               Home
+            </a>
+
+            <a href="#"
+               onclick="setActive(this,'about');return false;">
+               About
+            </a>
+
+            <a href="#"
+               onclick="setActive(this,'education');return false;">
+               Education
+            </a>
+
+            <a href="#"
+               onclick="setActive(this,'skills');return false;">
+               Skills
+            </a>
+
+            <a href="#"
+               onclick="setActive(this,'projects');return false;">
+               Projects
+            </a>
+
+            <a href="#"
+               onclick="setActive(this,'certificates');return false;">
+               Certificates
+            </a>
+
+            <a href="#"
+               onclick="setActive(this,'achievements');return false;">
+               Achievements
+            </a>
+
+            <a href="#"
+               onclick="setActive(this,'contact');return false;">
+               Contact
+            </a>
+
+        </nav>
+
+        <a href="resume.pdf"
+           download
+           class="resume-btn">
+
+            Download Resume
+
+        </a>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main">
+
+        <!-- HOME -->
+
+        <section id="home" class="section active">
+
+            <div class="hero">
+
+                <div class="hero-left">
+
+                    <h1>Hello, I'm</h1>
+
+                    <h1 class="name">
+                        Aarthi Raja
+                    </h1>
+
+                    <h2>
+                        Computer Science Engineering Student
+                    </h2>
+
+                    <p>
+
+                        Passionate about Full Stack Development,
+                        Artificial Intelligence,
+                        Machine Learning,
+                        and building real-world applications that
+                        solve practical problems.
+
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button
+                            class="btn"
+                            onclick="setActive(document.querySelectorAll('.sidebar nav a')[4],'projects')">
+
+                            View Projects
+
+                        </button>
+
+                        <button
+                            class="btn-outline"
+                            onclick="setActive(document.querySelectorAll('.sidebar nav a')[7],'contact')">
+
+                            Contact Me
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-right">
+
+                    <img
+                        src="aarthi.jpg"
+                        alt="Aarthi Raja"
+                        class="profile">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+
+        <section id="about" class="section">
+
+            <h1>About Me</h1>
+
+            <div class="card">
+
+                <p>
+
+                    I am a Computer Science Engineering student who enjoys learning
+                    new technologies and building software that solves real-world
+                    problems. My interests include Full Stack Development,
+                    Artificial Intelligence, Machine Learning, Web Development,
+                    and Software Engineering.
+
+                </p>
+
+            </div>
+
+            <br>
+
+            <div class="card">
+
+                <p>
+
+                    I continuously improve my programming skills by developing
+                    practical projects and participating in internships,
+                    workshops, and certifications.
+
+                </p>
+
+            </div>
+
+            <br>
+
+            <div class="card">
+
+                <p>
+
+                    My objective is to become a skilled Software Engineer and
+                    contribute to innovative technologies that positively impact
+                    people's lives.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION -->
+
+        <section id="education" class="section">
+
+            <h1>Education</h1>
+
+            <div class="card-grid">
+
+                <div class="card">
+
+                    <h3>B.E Computer Science and Engineering</h3>
+
+                    <p>
+                        Velammal Engineering College
+                    </p>
+
+                    <p>
+                        2023 – Present
+                    </p>
+
+                    <p>
+                        CGPA : 8.33
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Higher Secondary Education</h3>
+
+                    <p>
+                        Bio-Maths
+                    </p>
+
+                    <p>
+                        Sakthi Matriculation Higher Secondary School
+                    </p>
+
+                    <p>
+                        Year : 2023
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Secondary School Education</h3>
+
+                    <p>
+                        Devi Matriculation Higher Secondary School
+                    </p>
+
+                    <p>
+                        Year : 2021
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+                <!-- ================= SKILLS ================= -->
+
+        <section id="skills" class="section">
+
+            <h1>Skills</h1>
+
+            <div class="card-grid">
+
+                <div class="card">
+
+                    <h3>Programming Languages</h3>
+
+                    <div class="skill-container">
+
+                        <span>Java</span>
+                        <span>JavaScript</span>
+                        <span>C</span>
+                        <span>C++</span>
+                        <span>Python</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Web Technologies</h3>
+
+                    <div class="skill-container">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>React</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Database</h3>
+
+                    <div class="skill-container">
+
+                        <span>MySQL</span>
+                        <span>MongoDB</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Tools</h3>
+
+                    <div class="skill-container">
+
+                        <span>GitHub</span>
+                        <span>VS Code</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Concepts</h3>
+
+                    <div class="skill-container">
+
+                        <span>Data Structures</span>
+                        <span>Object Oriented Programming</span>
+                        <span>DBMS</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= PROJECTS ================= -->
+
+        <section id="projects" class="section">
+
+            <h1>Projects</h1>
+
+            <div class="card-grid">
+
+                <!-- Hospital -->
+
+                <div class="card">
+
+                    <h3>🏥 Hospital Management System</h3>
+
+                    <p>
+
+                        A Hospital Management System developed for both
+                        patients and doctors. Both doctor and patient have
+                        separate accounts with unique username and password.
+                        Doctors can update patient information including
+                        prescriptions, scan reports and medical records.
+                        Patients can securely access their medical information
+                        anytime and from anywhere.
+
+                    </p>
+
+                    <div class="project-info">
+
+                        <h4>Technology Used</h4>
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>MySQL</span>
+
+                    </div>
+
+                    <div class="project-features">
+
+                        <h4>Key Features</h4>
+
+                        <ul>
+
+                            <li>Separate Doctor & Patient Login</li>
+
+                            <li>Unique Account for Every Patient</li>
+
+                            <li>Doctor can Update Medical Information</li>
+
+                            <li>Prescription Upload</li>
+
+                            <li>Scan Report Upload</li>
+
+                            <li>Medical History Access Anytime</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Marketplace -->
+
+                <div class="card">
+
+                    <h3>🛒 Multi Vendor Marketplace</h3>
+
+                    <p>
+
+                        A marketplace where customers can directly communicate
+                        with sellers before purchasing products. This helps
+                        increase trust between buyers and sellers and is useful
+                        for Instagram sellers, WhatsApp sellers and other
+                        small business owners who sell products through
+                        social media platforms.
+
+                    </p>
+
+                    <div class="project-info">
+
+                        <h4>Technology Used</h4>
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>React</span>
+                        <span>MongoDB</span>
+
+                    </div>
+
+                    <div class="project-features">
+
+                        <h4>Key Features</h4>
+
+                        <ul>
+
+                            <li>Direct Customer-Seller Communication</li>
+
+                            <li>Trust-Based Shopping</li>
+
+                            <li>Support for Instagram Sellers</li>
+
+                            <li>Support for WhatsApp Sellers</li>
+
+                            <li>Social Media Product Selling</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Event -->
+
+                <div class="card">
+
+                    <h3>🎉 Event Management System</h3>
+
+                    <p>
+
+                        A platform where users can create accounts,
+                        post events and explore events happening in
+                        their city. Events can be social events,
+                        blood donation camps, book fairs and many more.
+                        Expired events are automatically removed after
+                        the event date.
+
+                    </p>
+
+                    <div class="project-info">
+
+                        <h4>Technology Used</h4>
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>MySQL</span>
+
+                    </div>
+
+                    <div class="project-features">
+
+                        <h4>Key Features</h4>
+
+                        <ul>
+
+                            <li>User Registration & Login</li>
+
+                            <li>Post Events</li>
+
+                            <li>View Events</li>
+
+                            <li>Automatic Event Deletion</li>
+
+                            <li>Community Participation</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Reminder -->
+
+                <div class="card">
+
+                    <h3>📅 Smart Day Reminder Application</h3>
+
+                    <p>
+
+                        A reminder application with customizable
+                        notifications. Users can set reminders and
+                        also know the special day for every date
+                        through customized notifications.
+
+                    </p>
+
+                    <div class="project-info">
+
+                        <h4>Technology Used</h4>
+
+                        <span>Python</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+
+                    </div>
+
+                    <div class="project-features">
+
+                        <h4>Key Features</h4>
+
+                        <ul>
+
+                            <li>Reminder Scheduling</li>
+
+                            <li>Custom Notifications</li>
+
+                            <li>Daily Special Day Information</li>
+
+                            <li>Personalized Alerts</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+                <!-- ================= CERTIFICATES ================= -->
+
+        <section id="certificates" class="section">
+
+            <h1>Certificates</h1>
+
+            <div class="card-grid">
+
+                <div class="card">
+
+                    <h3>🤖 AI Tools and ChatGPT Workshop</h3>
+
+                    <p><strong>Issued By:</strong> be10X</p>
+
+                    <p><strong>Date of Completion:</strong> April 6, 2025</p>
+
+                    <p><strong>Skills Gained:</strong></p>
+
+                    <ul>
+
+                        <li>AI Tools</li>
+                        <li>ChatGPT</li>
+                        <li>AI-powered Presentations</li>
+                        <li>Data Analysis</li>
+                        <li>Coding & Debugging with AI</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>📊 Power BI Workshop</h3>
+
+                    <p><strong>Issued By:</strong> OfficeMaster</p>
+
+                    <p><strong>Date of Completion:</strong> March 27, 2025</p>
+
+                    <p><strong>Skills Gained:</strong></p>
+
+                    <ul>
+
+                        <li>Power BI</li>
+                        <li>Interactive Dashboards</li>
+                        <li>Data Visualization</li>
+                        <li>Business Intelligence</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🧠 Natural Language Processing (NLP)</h3>
+
+                    <p><strong>Issued By:</strong> NPTEL</p>
+
+                    <p><strong>Exam Session:</strong> April 2026</p>
+
+                    <p><strong>Score:</strong> 64%</p>
+
+                    <p><strong>Status:</strong> Successfully Certified</p>
+
+                    <ul>
+
+                        <li>Natural Language Processing</li>
+                        <li>Text Analysis</li>
+                        <li>Language Models</li>
+                        <li>Machine Learning Fundamentals</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🤖 Deep Learning</h3>
+
+                    <p><strong>Issued By:</strong> NPTEL in association with IIT Ropar</p>
+
+                    <p><strong>Exam Session:</strong> April 2026</p>
+
+                    <p><strong>Score:</strong> 55%</p>
+
+                    <p><strong>Status:</strong> Successfully Certified</p>
+
+                    <ul>
+
+                        <li>Neural Networks</li>
+                        <li>Deep Learning</li>
+                        <li>Artificial Intelligence</li>
+                        <li>Model Training</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ACHIEVEMENTS ================= -->
+
+        <section id="achievements" class="section">
+
+            <h1>Achievements</h1>
+
+            <div class="card-grid">
+
+                <div class="card">
+
+                    <h3>💼 Full Stack Development Internship</h3>
+
+                    <p>
+
+                        Completed Full Stack Development Internship at
+                        Eagle-Hitech Softclou Private Limited and worked on web application development.
+
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🏭 Inplant Training</h3>
+
+                    <p>
+
+                        Completed Inplant Training in Full Stack Development
+                        at RETECH SOLUTIONS PVT LTD and gained industry exposure.
+
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🧠 NPTEL NLP Certification</h3>
+
+                    <p>
+
+                        Earned NPTEL certification in Natural Language Processing
+                        with a score of 64%.
+
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🤖 NPTEL Deep Learning</h3>
+
+                    <p>
+
+                        Successfully completed NPTEL Deep Learning
+                        certification offered by IIT Ropar.
+
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🚀 Project Development</h3>
+
+                    <p>
+
+                        Developed Hospital Management System,
+                        Multi Vendor Marketplace,
+                        Event Management System,
+                        and Smart Day Reminder Application.
+
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🎓 Academic Performance</h3>
+
+                    <p>
+
+                        Maintained a CGPA of 8.33 while actively
+                        improving technical and problem-solving skills.
+
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>📊 Workshops</h3>
+
+                    <p>
+
+                        Participated in AI Tools & ChatGPT and
+                        Power BI workshops to enhance practical knowledge.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= CONTACT ================= -->
+
+        <section id="contact" class="section">
+
+            <h1>Contact Me</h1>
+
+            <div class="card">
+
+                <h3>Let's Connect</h3>
+
+                <p>
+
+                    Feel free to contact me for internships,
+                    collaborations or project discussions.
+
+                </p>
+
+                <br>
+
+                <form action="https://formspree.io/f/YOUR_FORM_ID"
+                      method="POST">
+
+                    <input
+                        type="text"
+                        name="Name"
+                        placeholder="Your Name"
+                        required>
+
+                    <input
+                        type="email"
+                        name="Email"
+                        placeholder="Your Email"
+                        required>
+
+                    <input
+                        type="text"
+                        name="Subject"
+                        placeholder="Subject"
+                        required>
+
+                    <textarea
+                        name="Message"
+                        rows="6"
+                        placeholder="Write your message..."
+                        required></textarea>
+
+                    <button
+                        type="submit"
+                        class="btn">
+
+                        Send Message
+
+                    </button>
+
+                </form>
+
+                <br>
+
+                <h3>Contact Information</h3>
+
+                <p><strong>Email :</strong> YOUR_EMAIL@gmail.com</p>
+
+                <p><strong>Phone :</strong> +91 XXXXXXXXXX</p>
+
+                <p><strong>LinkedIn :</strong> https://linkedin.com/in/YOUR_PROFILE</p>
+
+                <p><strong>GitHub :</strong> https://github.com/YOUR_USERNAME</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
