@@ -2,31 +2,47 @@
 // SECTION NAVIGATION
 // =====================================
 
-function showSection(id){
+function showSection(id) {
 
-    document.querySelectorAll(".section").forEach(section=>{
+    const sections = document.querySelectorAll(".section");
+
+    sections.forEach(section => {
         section.classList.remove("active");
     });
 
-    document.getElementById(id).classList.add("active");
 
-    document.querySelector(".main").scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
+    const target = document.getElementById(id);
 
+    if (target) {
+        target.classList.add("active");
+    }
+
+
+    // Reset main content scroll
+    const main = document.querySelector(".main");
+
+    if (main) {
+        main.scrollTop = 0;
+    }
 }
 
-function setActive(element,id){
 
-    document.querySelectorAll(".sidebar nav a").forEach(link=>{
+function setActive(element, id) {
+
+    // Remove active state from all navigation links
+    document.querySelectorAll(".sidebar nav a").forEach(link => {
         link.classList.remove("active-link");
     });
 
-    element.classList.add("active-link");
 
+    // Add active state
+    if (element) {
+        element.classList.add("active-link");
+    }
+
+
+    // Show selected section
     showSection(id);
-
 }
 
 
@@ -34,217 +50,392 @@ function setActive(element,id){
 // PARTICLE BACKGROUND
 // =====================================
 
-const canvas=document.getElementById("network");
-const ctx=canvas.getContext("2d");
+const canvas = document.getElementById("network");
 
-function resizeCanvas(){
+let ctx = null;
 
-    canvas.width=window.innerWidth;
-    canvas.height=window.innerHeight;
-
+if (canvas) {
+    ctx = canvas.getContext("2d");
 }
-
-resizeCanvas();
-
-window.addEventListener("resize",resizeCanvas);
 
 
 // =====================================
 // PARTICLE SETTINGS
 // =====================================
 
-const particles=[];
+// Reduced from 150 to 80 for better performance
+const particleCount = 80;
 
-const particleCount=150;
+const connectionDistance = 130;
 
-for(let i=0;i<particleCount;i++){
+const particles = [];
 
-    particles.push({
 
-        x:Math.random()*canvas.width,
+// =====================================
+// CANVAS SIZE
+// =====================================
 
-        y:Math.random()*canvas.height,
+function resizeCanvas() {
 
-        vx:(Math.random()-0.5)*0.35,
+    if (!canvas || !ctx) {
+        return;
+    }
 
-        vy:(Math.random()-0.5)*0.35,
 
-        radius:Math.random()*2+1
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
 
-    });
 
+    canvas.width =
+        window.innerWidth * dpr;
+
+    canvas.height =
+        window.innerHeight * dpr;
+
+
+    canvas.style.width =
+        window.innerWidth + "px";
+
+    canvas.style.height =
+        window.innerHeight + "px";
+
+
+    ctx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+    );
+}
+
+
+resizeCanvas();
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+// =====================================
+// CREATE PARTICLES
+// =====================================
+
+function createParticles() {
+
+    particles.length = 0;
+
+
+    for (let i = 0; i < particleCount; i++) {
+
+        particles.push({
+
+            x:
+                Math.random() *
+                window.innerWidth,
+
+            y:
+                Math.random() *
+                window.innerHeight,
+
+            vx:
+                (Math.random() - 0.5) *
+                0.3,
+
+            vy:
+                (Math.random() - 0.5) *
+                0.3,
+
+            radius:
+                Math.random() * 1.5 + 0.8
+        });
+    }
+}
+
+
+if (canvas && ctx) {
+    createParticles();
 }
 
 
 // =====================================
-// ANIMATION
+// PARTICLE ANIMATION
 // =====================================
 
-function animate(){
+function animateParticles() {
 
-    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if (!canvas || !ctx) {
+        return;
+    }
 
-    // Draw Lines
 
-    for(let i=0;i<particles.length;i++){
+    // Clear canvas
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
 
-        for(let j=i+1;j<particles.length;j++){
 
-            const dx=particles[i].x-particles[j].x;
-            const dy=particles[i].y-particles[j].y;
+    // =================================
+    // UPDATE PARTICLES
+    // =================================
 
-            const distance=Math.sqrt(dx*dx+dy*dy);
+    particles.forEach(particle => {
 
-            if(distance<130){
+        particle.x += particle.vx;
+
+        particle.y += particle.vy;
+
+
+        // Horizontal boundary
+        if (
+            particle.x <= 0 ||
+            particle.x >= window.innerWidth
+        ) {
+
+            particle.vx *= -1;
+        }
+
+
+        // Vertical boundary
+        if (
+            particle.y <= 0 ||
+            particle.y >= window.innerHeight
+        ) {
+
+            particle.vy *= -1;
+        }
+
+    });
+
+
+    // =================================
+    // DRAW CONNECTION LINES
+    // =================================
+
+    const maxDistanceSquared =
+        connectionDistance *
+        connectionDistance;
+
+
+    for (
+        let i = 0;
+        i < particles.length;
+        i++
+    ) {
+
+        for (
+            let j = i + 1;
+            j < particles.length;
+            j++
+        ) {
+
+            const dx =
+                particles[i].x -
+                particles[j].x;
+
+            const dy =
+                particles[i].y -
+                particles[j].y;
+
+
+            // Avoid sqrt unless necessary
+            const distanceSquared =
+                dx * dx +
+                dy * dy;
+
+
+            if (
+                distanceSquared <
+                maxDistanceSquared
+            ) {
+
+                const distance =
+                    Math.sqrt(distanceSquared);
+
+
+                const opacity =
+                    (1 -
+                        distance /
+                        connectionDistance) *
+                    0.5;
+
 
                 ctx.beginPath();
+
 
                 ctx.moveTo(
                     particles[i].x,
                     particles[i].y
                 );
 
+
                 ctx.lineTo(
                     particles[j].x,
                     particles[j].y
                 );
 
-                ctx.strokeStyle=
-                "rgba(59,130,246,"+(1-distance/130)+")";
 
-                ctx.lineWidth=0.7;
+                ctx.strokeStyle =
+                    `rgba(59,130,246,${opacity})`;
+
+
+                ctx.lineWidth = 0.6;
+
 
                 ctx.stroke();
-
             }
-
         }
-
     }
 
-    // Draw Particles
 
-    particles.forEach(p=>{
+    // =================================
+    // DRAW PARTICLES
+    // =================================
 
-        p.x+=p.vx;
-        p.y+=p.vy;
+    ctx.fillStyle = "#60A5FA";
 
-        if(p.x<=0||p.x>=canvas.width){
 
-            p.vx*=-1;
-
-        }
-
-        if(p.y<=0||p.y>=canvas.height){
-
-            p.vy*=-1;
-
-        }
+    particles.forEach(particle => {
 
         ctx.beginPath();
 
+
         ctx.arc(
-            p.x,
-            p.y,
-            p.radius,
+            particle.x,
+            particle.y,
+            particle.radius,
             0,
-            Math.PI*2
+            Math.PI * 2
         );
 
-        ctx.fillStyle="#60A5FA";
-
-        ctx.shadowBlur=10;
-
-        ctx.shadowColor="#3B82F6";
 
         ctx.fill();
-
     });
 
-    requestAnimationFrame(animate);
 
+    requestAnimationFrame(
+        animateParticles
+    );
 }
 
-animate();
 
-
-// =====================================
-// PARALLAX EFFECT
-// =====================================
-
-document.addEventListener("mousemove",(e)=>{
-
-    const profile=document.querySelector(".profile");
-
-    if(profile){
-
-        const x=(window.innerWidth/2-e.clientX)/40;
-        const y=(window.innerHeight/2-e.clientY)/40;
-
-        profile.style.transform=
-        `translate(${x}px,${y}px)`;
-
-    }
-
-});
+// Start animation
+if (canvas && ctx) {
+    animateParticles();
+}
 
 
 // =====================================
 // BUTTON HOVER EFFECT
 // =====================================
 
-document.querySelectorAll(".btn,.btn-outline").forEach(btn=>{
+document
+    .querySelectorAll(".btn, .btn-outline")
+    .forEach(button => {
 
-    btn.addEventListener("mouseenter",()=>{
+        button.addEventListener(
+            "mouseenter",
+            () => {
 
-        btn.style.transform="translateY(-4px)";
+                button.style.transform =
+                    "translateY(-4px)";
+            }
+        );
+
+
+        button.addEventListener(
+            "mouseleave",
+            () => {
+
+                button.style.transform =
+                    "translateY(0)";
+            }
+        );
 
     });
-
-    btn.addEventListener("mouseleave",()=>{
-
-        btn.style.transform="translateY(0px)";
-
-    });
-
-});
 
 
 // =====================================
 // CARD HOVER EFFECT
 // =====================================
 
-document.querySelectorAll(".card").forEach(card=>{
+document
+    .querySelectorAll(".card")
+    .forEach(card => {
 
-    card.addEventListener("mouseenter",()=>{
+        card.addEventListener(
+            "mouseenter",
+            () => {
 
-        card.style.transform="translateY(-8px)";
+                card.style.transform =
+                    "translateY(-8px)";
+            }
+        );
+
+
+        card.addEventListener(
+            "mouseleave",
+            () => {
+
+                card.style.transform =
+                    "translateY(0)";
+            }
+        );
 
     });
-
-    card.addEventListener("mouseleave",()=>{
-
-        card.style.transform="translateY(0px)";
-
-    });
-
-});
 
 
 // =====================================
 // PROFILE IMAGE GLOW
 // =====================================
 
-const profile=document.querySelector(".profile");
+const profile =
+    document.querySelector(".profile");
 
-if(profile){
 
-setInterval(()=>{
+if (profile) {
 
-profile.style.boxShadow=
-`0 0 ${20+Math.random()*15}px #2563eb`;
+    let glow = 20;
 
-},800);
+    let increasing = true;
+
+
+    setInterval(() => {
+
+        if (increasing) {
+
+            glow += 1;
+
+        } else {
+
+            glow -= 1;
+
+        }
+
+
+        if (glow >= 35) {
+
+            increasing = false;
+        }
+
+
+        if (glow <= 20) {
+
+            increasing = true;
+        }
+
+
+        profile.style.boxShadow =
+            `0 0 ${glow}px rgba(37,99,235,0.8)`;
+
+    }, 100);
 
 }
 
